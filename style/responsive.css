@@ -1,8 +1,26 @@
 /* ========== 手机端适配 ========== */
+
+/* 侧边提示 / 返回主页确认弹窗：默认隐藏，手机端才启用 */
+.page-hint {
+    display: none;
+}
+
+.leave-confirm {
+    display: none;
+}
+
 @media (max-width: 600px) {
     .page-container {
-        padding: 70px 14px 20px;
+        padding: 20px 38px;
         justify-content: flex-start;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .page {
+        /* 容器上下内边距 20 + 20 = 40 */
+        max-height: calc(100vh - 40px);
     }
 
     .page h1 {
@@ -33,6 +51,17 @@
     }
     .project-card p {
         font-size: 11px;
+    }
+
+    /* 卡片横向滚动：手机上缩小最小宽度，两列不会一上来就溢出 */
+    .project-grid > a,
+    .project-grid > .project-card {
+        flex-basis: 140px;
+        min-width: 140px;
+    }
+
+    .project-grid--rows3 {
+        grid-auto-columns: minmax(140px, 1fr);
     }
 
     .nav {
@@ -135,6 +164,205 @@
     .cee-page .sub,
     .bpm-page .sub {
         font-size: 14px;
+    }
+
+    /* ========== 首页手机端：右侧圆点导航 + 侧边提示 ========== */
+    .nav.nav--mobile-dots {
+        top: 50%;
+        right: 2px;
+        left: auto;
+        transform: translateY(-50%);
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 4px;
+        border-radius: 30px;
+        max-width: none;
+        overflow: visible;
+    }
+
+    .nav.nav--mobile-dots .nav-avatar {
+        display: none;
+    }
+
+    /* 隐藏文字，按钮本身留出点按区域 */
+    .nav.nav--mobile-dots button {
+        position: relative;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        font-size: 0;
+        background: transparent;
+        border-radius: 50%;
+    }
+
+    /* 圆点本体 */
+    .nav.nav--mobile-dots button::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.35);
+        transition: 0.25s ease;
+    }
+
+    .nav.nav--mobile-dots button:hover,
+    .nav.nav--mobile-dots button.active {
+        background: transparent;
+    }
+
+    /* 当前页：实心 + 放大 */
+    .nav.nav--mobile-dots button.active::before {
+        width: 11px;
+        height: 11px;
+        background: #fff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+    /* 首页内容上下居中（内容过高时自动退回顶部，避免被裁） */
+    .page-container.page-container--dots {
+        justify-content: safe center;
+    }
+
+    /* 侧边滑动提示（放大版） */
+    .page-hint {
+        position: fixed;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%) translateX(-16px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 62px;
+        padding: 18px 14px;
+        border-radius: 32px;
+        background: rgba(0, 0, 0, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #fff;
+        letter-spacing: 1px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+        z-index: 30;
+    }
+
+    .page-hint.show {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+        /* 用超大扩散阴影给页面其余部分盖一层黑色遮罩，突出提示 */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 100vmax rgba(0, 0, 0, 0.45);
+    }
+
+    .page-hint-arrow {
+        font-size: 22px;
+        line-height: 1;
+        opacity: 0.95;
+    }
+
+    .page-hint-label {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* ========== 子页面：返回主页确认弹窗 ========== */
+    .leave-confirm {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: 60;
+    }
+
+    .leave-confirm.show {
+        display: flex;
+    }
+
+    .leave-confirm-box {
+        width: 100%;
+        max-width: 300px;
+        padding: 22px 20px 16px;
+        border-radius: 20px;
+        background: rgba(28, 28, 34, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        color: #fff;
+    }
+
+    .leave-confirm-box h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .leave-confirm-box p {
+        font-size: 13px;
+        opacity: 0.7;
+        margin-bottom: 18px;
+        line-height: 1.6;
+    }
+
+    .leave-confirm-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .leave-confirm-actions button {
+        flex: 1;
+        padding: 11px 0;
+        font-size: 14px;
+        font-family: inherit;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .leave-cancel {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    .leave-ok {
+        background: #fff;
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    /* 确认返回后：页面按滑动方向滑出，衔接首页的滑入动效 */
+    body.leaving-up .page-container,
+    body.leaving-up .nav {
+        animation: pageSlideOutUp 0.28s ease forwards;
+    }
+
+    body.leaving-down .page-container,
+    body.leaving-down .nav {
+        animation: pageSlideOutDown 0.28s ease forwards;
+    }
+
+    @keyframes pageSlideOutUp {
+        to {
+            opacity: 0;
+            transform: translateY(-70px);
+        }
+    }
+
+    @keyframes pageSlideOutDown {
+        to {
+            opacity: 0;
+            transform: translateY(70px);
+        }
     }
 }
 

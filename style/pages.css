@@ -5,10 +5,67 @@
     max-width: 720px;
     width: 100%;
     animation: fadeUp 0.5s ease both;
+    /* 内容超过视口时可滚动（卡片分组过多时兜底，避免被 body 的 overflow:hidden 裁掉） */
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+}
+
+.page::-webkit-scrollbar {
+    width: 5px;
+}
+
+.page::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.page::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.page::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
 }
 
 .page.active {
     display: block;
+}
+
+/* 手机端滑动切换：按滑动方向滑入 */
+@media (max-width: 600px) {
+    .page.slide-next {
+        animation: pageSlideInUp 0.32s ease both;
+    }
+
+    .page.slide-prev {
+        animation: pageSlideInDown 0.32s ease both;
+    }
+}
+
+@keyframes pageSlideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(48px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageSlideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-48px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ========== 页面内容样式 ========== */
@@ -57,16 +114,75 @@
 }
 
 /* ========== 作品卡片 ========== */
+/* 卡片数量过多时横向滚动，避免撑高页面被裁切 */
 .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    display: flex;
+    justify-content: safe center;
     gap: 14px;
     margin-top: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+}
+
+.project-grid::-webkit-scrollbar {
+    height: 5px;
+}
+
+.project-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.project-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.project-grid::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* 卡片等大：最多占半行，单张卡片不会再被拉满整行 */
+.project-grid > a,
+.project-grid > .project-card {
+    flex: 1 1 180px;
+    min-width: 180px;
+    max-width: calc(50% - 7px);
+}
+
+.project-grid > a {
+    display: flex;
+}
+
+.project-grid > a > .project-card {
+    width: 100%;
 }
 
 .project-grid a {
     text-decoration: none;
     color: inherit;
+}
+
+/* ========== 工具页：3 排网格（列优先填充），整组横向滑动 ========== */
+.project-grid--rows3 {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-columns: minmax(180px, 1fr);
+    align-items: stretch;
+}
+
+/* 网格项不受单行模式的 min/max 约束，统一铺满所在列 */
+.project-grid--rows3 > a,
+.project-grid--rows3 > .project-card {
+    flex: none;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
 }
 
 .project-card {

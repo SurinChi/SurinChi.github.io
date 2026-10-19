@@ -32,7 +32,7 @@
 
     <div class="overlay"></div>
 
-    <div class="nav">
+    <div class="nav nav--mobile-dots">
         <img class="nav-avatar" src="Assets/images/avatar.png" alt="avatar">
         <button class="active" data-page="page-home">首页</button>
         <button data-page="page-tools">工具</button>
@@ -41,7 +41,7 @@
         <button data-page="page-contact">联系</button>
     </div>
 
-    <div class="page-container">
+    <div class="page-container page-container--dots">
 
         <div id="page-home" class="page active">
             <h1>SurinChi</h1>
@@ -135,25 +135,32 @@
         <div id="page-tools" class="page">
             <h1>自研网页工具</h1>
             <div class="sub">不如让大肥鱼的Token花在更有价值的地方</div>
-            <div class="project-grid">
+            <!-- 三排网格按「列优先」填充（第1列填满再填第2列），
+                 因此 DOM 顺序是 第1列→第2列，视觉上仍按习惯的阅读顺序排列：
+                 高考倒计时·BPM测试 / 励志语录·随机数 / 许愿新功能 -->
+            <div class="project-grid project-grid--rows3">
                 <a href="ceetime.html">
                     <div class="project-card">
                         <h3>高考倒计时</h3>
                         <p>啧啧啧，高三补货真快~</p>
                     </div>
                 </a>
-                <a href="bpmtester.html">
-                    <div class="project-card">
-                        <h3>在线BPM测试</h3>
-                        <p>作者太懒了，邀请你直接点进去一探究竟</p>
-                    </div>
-                </a>
-            </div>
-            <div class="project-grid">
                 <a href="quotes.html">
                     <div class="project-card">
                         <h3>励志语录</h3>
                         <p>是谁还在为校运会的稿子发愁呀~</p>
+                    </div>
+                </a>
+                <a href="wish.html">
+                    <div class="project-card">
+                        <h3>许愿新功能</h3>
+                        <p>想要什么新工具？来许个愿吧~</p>
+                    </div>
+                </a>
+                <a href="bpmtester.html">
+                    <div class="project-card">
+                        <h3>在线BPM测试</h3>
+                        <p>作者太懒了，邀请你直接点进去一探究竟</p>
                     </div>
                 </a>
                 <a href="random.html">
@@ -163,15 +170,13 @@
                     </div>
                 </a>
             </div>
-            <div class="project-grid">
-                <a href="wish.html">
-                    <div class="project-card">
-                        <h3>许愿新功能</h3>
-                        <p>想要什么新工具？来许个愿吧~</p>
-                    </div>
-                </a>
-            </div>
         </div>
+    </div>
+
+    <!-- 手机端侧边提示：在空白区域上下滑动时显示将要切换的页面 -->
+    <div class="page-hint" id="pageHint" aria-hidden="true">
+        <span class="page-hint-arrow" id="pageHintArrow">▲</span>
+        <span class="page-hint-label" id="pageHintLabel"></span>
     </div>
 
     <!-- ====== 引用外部 JS ====== -->

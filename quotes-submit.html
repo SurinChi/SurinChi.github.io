@@ -30,7 +30,7 @@
 
     <div class="overlay"></div>
 
-    <div class="nav">
+    <div class="nav nav--mobile-dots">
         <img class="nav-avatar" src="Assets/images/avatar.png" alt="avatar">
         <button onclick="goHome()">回到首页</button>
         <button onclick="location.href='quotes.html'">返回语录</button>
@@ -50,8 +50,9 @@
                 <input type="hidden" name="_replyto" value="noreply@surinchi.github.io">
 
                 <div class="form-group">
-                    <label for="nick">你的称呼 <span class="required">*</span></label>
-                    <input type="text" id="nick" name="nick" placeholder="怎么称呼你？也可以填「匿名」" maxlength="30" required>
+                    <label for="nick">你的称呼 <span class="optional"> (选填) </span></label>
+                    <input type="text" id="nick" name="nick" placeholder="王小美" maxlength="30">
+                    <div class="input-hint" id="nickHint">填写该项后，审核通过后会在相应语句标上贡献者</div>
                 </div>
 
                 <div class="form-group">
@@ -62,8 +63,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="source">出处 / 作者 <span class="optional">（选填）</span></label>
-                    <input type="text" id="source" name="source" placeholder="例如：泰戈尔 /《论语》/ 原创" maxlength="50">
+                    <label for="source">出处 / 原作者 <span class="optional">（原创可不填此项）</span></label>
+                    <input type="text" id="source" name="source" placeholder="例如：《论语》/ 泰戈尔" maxlength="50">
                 </div>
 
                 <div class="form-group">
@@ -89,9 +90,9 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="email">邮箱 <span class="optional">（选填，便于通知采纳结果）</span></label>
+                    <label for="email">邮箱 <span class="optional">（选填）</span></label>
                     <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email">
-                    <div class="input-hint" id="emailHint">不填也可以，只是无法收到采纳通知</div>
+                    <div class="input-hint" id="emailHint">不填此项无法收到采纳通知</div>
                 </div>
 
                 <div class="form-group">
@@ -105,6 +106,7 @@
     </div>
 
     <script src="script/quotes-submit.js"></script>
+    <script src="script/mobile-nav.js"></script>
 </body>
 
 </html>
