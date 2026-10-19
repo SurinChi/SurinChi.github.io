@@ -10,6 +10,7 @@
     <link rel="icon" href="/Assets/images/avatar.png" type="image/x-icon">
     <!-- ====== 引用 CSS ====== -->
     <!-- 404 页会在任意层级被访问，因此统一使用根路径引用资源 -->
+    <link rel="preload" as="image" href="/Assets/images/nahida-poster.jpg">
     <link rel="stylesheet" href="/style/main.css">
     <link rel="stylesheet" href="/style/nav.css">
     <link rel="stylesheet" href="/style/404.css">
@@ -18,7 +19,7 @@
 
 <body>
 
-    <video id="bg-video" autoplay muted loop playsinline>
+    <video id="bg-video" autoplay muted loop playsinline poster="/Assets/images/nahida-poster.jpg">
         <source src="/Assets/videos/nahida.mp4" type="video/mp4">
         您的浏览器不支持视频标签。
     </video>

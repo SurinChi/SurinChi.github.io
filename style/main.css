@@ -11,9 +11,13 @@ body {
     overflow: hidden;
     height: 100vh;
     width: 100vw;
+    /* 首帧占位：视频加载/起播前先铺满这张图，避免黑屏 */
+    background: #0d1f1a url("../Assets/images/nahida-poster.jpg") center center / cover no-repeat fixed;
 }
 
 /* ========== 视频背景层 ========== */
+/* poster 与 body 背景同图：视频解码出首帧前显示占位图，
+   起播后由视频覆盖；视频加载失败时仍保留占位图。 */
 #bg-video {
     position: fixed;
     top: 0;
@@ -21,6 +25,7 @@ body {
     width: 100vw;
     height: 100vh;
     object-fit: cover;
+    background: transparent;
     z-index: -2;
 }
 
