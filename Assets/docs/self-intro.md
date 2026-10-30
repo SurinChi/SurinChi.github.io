@@ -54,3 +54,4 @@
 
 ## 希望得到帮助的项目
 > RandomNumerGenerator - 随机数生成器
+> EasiLoginer - 希沃自动登录
