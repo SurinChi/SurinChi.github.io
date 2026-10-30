@@ -53,5 +53,5 @@
 > - 本人只在GitHub以及Gitee注册了个人账号，请勿将其他开源平台同名账户当成我。
 
 ## 希望得到帮助的项目
-> RandomNumerGenerator - 随机数生成器
-> EasiLoginer - 希沃自动登录
+> - RandomNumerGenerator - 随机数生成器
+> - EasiLoginer - 希沃自动登录
